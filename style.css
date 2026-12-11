@@ -1,0 +1,126 @@
+/* ============ VARIÁVEIS (troque aqui as cores do cliente) ============ */
+:root{
+  --verde-escuro:#1f6b12;
+  --verde:#2e8b1a;
+  --verde-claro:#7ac143;
+  --laranja:#c8762a;
+  --fundo:#f3f7f1;
+  --texto:#233023;
+  --branco:#ffffff;
+  --sombra:0 10px 30px rgba(31,107,18,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--texto);background:var(--fundo);line-height:1.6;overflow-x:hidden}
+img,svg{max-width:100%}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.1}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.4rem;color:var(--verde-escuro);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--verde-claro)}
+nav ul{display:flex;gap:24px;list-style:none;align-items:center}
+nav a{font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:hover{color:var(--verde)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--verde),var(--verde-escuro));color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;box-shadow:var(--sombra);transition:transform .2s, box-shadow .2s;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,107,18,.3)}
+.menu-toggle{display:none;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--verde-escuro)}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:70px 0 90px;background:linear-gradient(180deg,#e7f2e2 0%,var(--fundo) 100%);overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;color:var(--verde);text-shadow:3px 3px 0 #fff, 5px 5px 0 rgba(31,107,18,.2)}
+.faixa{display:inline-block;background:linear-gradient(135deg,var(--verde),var(--verde-escuro));color:#fff;font-family:'Baloo 2',cursive;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:600;padding:8px 30px;border-radius:50px;margin:18px 0;box-shadow:var(--sombra)}
+.hero p{font-size:1.05rem;max-width:520px;margin-bottom:26px}
+.hero p strong{color:var(--verde-escuro)}
+.hero-img{display:flex;justify-content:center}
+.maquina{width:min(340px,80%);filter:drop-shadow(0 25px 30px rgba(0,0,0,.18));animation:flutuar 4s ease-in-out infinite}
+@keyframes flutuar{50%{transform:translateY(-12px)}}
+
+/* bolhas decorativas */
+.bolha{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,182,213,.35) 55%,rgba(180,220,255,.35));border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 0 12px rgba(255,255,255,.7);animation:subir linear infinite;z-index:1}
+@keyframes subir{from{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.06)}to{transform:translateY(0) scale(1)}}
+
+/* ============ SEÇÕES ============ */
+section{padding:80px 0}
+.titulo{text-align:center;margin-bottom:46px}
+.titulo h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--verde-escuro)}
+.titulo p{color:#5b6b5b;margin-top:8px}
+
+/* serviços */
+.servicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:var(--sombra);transition:transform .25s}
+.card:hover{transform:translateY(-8px)}
+.card .ico{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--verde-claro),var(--verde));display:grid;place-items:center;font-size:2.1rem;color:#fff;box-shadow:0 8px 18px rgba(46,139,26,.3)}
+.card h3{font-size:1.35rem;color:var(--verde-escuro);margin-bottom:6px}
+
+/* preços */
+#precos{background:#fff}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:900px;margin:0 auto}
+.preco{border:3px solid var(--laranja);border-radius:20px;padding:22px;text-align:center;background:#fffaf3;transition:transform .25s}
+.preco:hover{transform:scale(1.04)}
+.preco small{display:block;font-weight:600;font-size:.95rem}
+.preco strong{font-family:'Baloo 2',cursive;font-size:2.4rem;color:var(--texto)}
+.preco strong span{font-size:1.1rem;font-weight:600}
+.aviso{text-align:center;margin-top:22px;font-size:.88rem;color:#667}
+
+/* benefícios */
+.beneficios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:#fff;border-radius:26px;box-shadow:var(--sombra);padding:30px 10px}
+.ben{text-align:center;padding:10px 18px;border-right:2px dotted #d5ddd0}
+.ben:last-child{border:none}
+.ben svg{width:70px;height:70px;margin-bottom:10px}
+.ben h4{font-size:.98rem;font-weight:600;color:var(--verde-escuro)}
+.ben small{color:#778}
+
+/* como funciona */
+#como{background:linear-gradient(180deg,var(--fundo),#e7f2e2)}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;counter-reset:p}
+.passo{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:var(--sombra);position:relative;counter-increment:p}
+.passo::before{content:counter(p);position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--verde);color:#fff;font-family:'Baloo 2';font-size:1.3rem;font-weight:800;display:grid;place-items:center;box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.passo h3{color:var(--verde-escuro);font-size:1.2rem;margin:6px 0}
+
+/* sobre / contato */
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sobre h2{font-size:2.4rem;color:var(--verde-escuro);margin-bottom:14px}
+.contato-box{background:#fff;border-radius:24px;padding:32px;box-shadow:var(--sombra)}
+.contato-box h3{color:var(--verde-escuro);font-size:1.5rem;margin-bottom:14px}
+.contato-box p{margin-bottom:10px}
+.redes{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.rede{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:50px;color:#fff;font-weight:600;transition:transform .2s}
+.rede:hover{transform:translateY(-3px)}
+.rede svg{width:22px;height:22px;fill:#fff}
+.insta{background:linear-gradient(45deg,#f9a03c,#e1306c,#833ab4)}
+.face{background:#1877f2}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--verde),var(--verde-escuro));color:#fff;text-align:center;border-radius:60px;padding:30px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;box-shadow:var(--sombra)}
+.cta h2{font-size:2rem;font-style:italic}
+.cta a{background:#fff;color:var(--verde-escuro);padding:12px 28px;border-radius:50px;font-weight:700;display:inline-flex;gap:10px;align-items:center;font-size:1.1rem}
+
+footer{background:var(--verde-escuro);color:#dfeedb;text-align:center;padding:28px 0;font-size:.9rem}
+footer .redes{justify-content:center;margin:0 0 14px}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:20px;bottom:20px;z-index:99;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:pulsar 2s infinite}
+.zap svg{width:34px;height:34px;fill:#fff}
+@keyframes pulsar{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* animação de entrada */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ============ RESPONSIVO ============ */
+@media(max-width:860px){
+  .hero .container,.sobre{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .menu-toggle{display:block}
+  nav ul{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:16px;display:none;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  nav ul.aberto{display:flex}
+  .ben{border-right:none;border-bottom:2px dotted #d5ddd0}
+  .ben:last-child{border:none}
+  .cta{border-radius:30px}
+  .redes{justify-content:center}
+}
